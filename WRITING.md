@@ -129,7 +129,18 @@ Claude 习惯删掉情态动词，把「通常」「可能」「可以」「应�
 | 用户在设置页修改数据路径。 | 用户需要在设置页修改数据路径。 |
 | The parser never reads past the end of the buffer. | The parser cannot read past the end of the buffer. |
 
-### 7. 句子写完整，格式不装饰
+### 7. 先问事实对读者有什么用，再管它技术上是否准确
+
+Claude 的表达常常只堆砌技术上完全准确的事实，却不去陈述这些事实对读者意味着什么。读者读到了没头没尾的事实，却不知道自己该做什么。
+
+* 写完一句陈述事实的句子，把自己当成读者问一句「so what?」，也就是读者读完它要做什么，或者要改变哪个预期。答案不在上下文里时，把它写进句子。事实与预期相反，就写成让步（「even when」「although」）。读者需要因此动手，就写出后果和该做的事。问不出答案的句子读者不需要，删掉。
+
+| 错误写法 | 正确写法 |
+|---|---|
+| The limit applies when the caller is an administrator. | The limit applies even when the caller is an administrator. |
+| Restart the service before the benchmark. A restart clears the cache. | Restart the service before the benchmark. Be aware that a restart clears the cache, so warm it up first. |
+
+### 8. 句子写完整，格式不装饰
 
 * 用正常语序写完整的句子。每一句都承接上一句，读者需要自己推断两句的关系时，用「since」「so」「however」「for example」这类连接词把关系写出来。新话题先交代再展开。
 * 冒号后面只接列表、表格、图、公式或标签后的正文。引出解释时用「since」「which」「and」这类连词，或者另起一句，不用分号。
