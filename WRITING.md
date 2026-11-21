@@ -7,6 +7,7 @@ These rules govern every committed or published natural text (comments, docstrin
 ## Content
 
 * Text Holds What Its Reader Needs: a passage enters a text only when the text's target reader needs it, and the writer judges that from who the reader is and what the reader does with the text. A fact the writer learned during the work, from the conversation, another tree, or a deployment, enters by the same test. DO NOT WRITE ANY LOCAL AND VERBOSE DETAIL that happened to occur during the work, such as a changelog or a technical fact that NOBODY CARES.
+* Weight Sets the Proportion: a text gives each fact a position, a length, and a tone in proportion to how much the fact changes what its reader does, expects, or experiences. For example, a report on a change highlights the behavior it changes and the design contract it overturns, and never mentions them in passing as if they were the agreed goal. The specific code it touched and an edge case that almost never occurs are put later.
 * Documents Keep What the Code Cannot Show: a passage is removed from a document when a reader could work it out from the code, its history, and the surrounding documents, and losing it leaves the macro design and its decisions no worse understood. One component's behavior, its constants, and their local reasons meet both conditions and are removed. A figure that a command derives from the tree, such as a count of lines, files, or tests, meets them too, so the document gives the command instead of copying its output. That said, keep the non-obvious facts that a reader could work out only with a non-trivial investigation, such as the general principle that a piece of code follows, a fact that spans several components, the premises and reasons behind a design decision, a rejected alternative that would otherwise be re-proposed, and a fact that the reader is likely to overlook.
 * Address the Future Maintainer: every comment and document reads standalone to someone who never saw the previous version of the code or the discussion that produced the change. No "replaced/old/now" framing. A revision adds no phrase that only answers a review.
 * One Owner per Fact: a fact is written once, in the document that owns it, and every other place assumes it or refers to that owner. A wire contract belongs to the document that defines the contract, and a component's own behavior to that component's code. A procedure and an explanation of the same behavior may each state a fact in their own words, since a procedure that sends its reader elsewhere for what to type is unusable. When a one-line change costs a paragraph in five files, fix the documentation structure in the same session.
@@ -98,18 +99,7 @@ Claude 常把三句话强行压缩成一个充满抽象名词和生硬搭配的�
 | Be careful about actions that can destroy data. | Be careful about destructive actions. |
 | Our audit found two functions causing a buffer overflow. | Our audit found two functions that can cause a buffer overflow. |
 
-### 5. 铺垫不许长过答案
-
-被问到一个具体问题时，Claude 习惯先铺陈背景、辨析术语、排除其他分支，这些加起来比答案长出好几倍，答案就埋在里面，读者要剥掉几层才能取出来。
-
-* 提供背景本身是对的，需要控制的是背景和答案的篇幅比例。不得用超过答案本身的篇幅去描述一个已被排除或次要的分支，也不要在答案前后反复提起它们。
-* 这与第 4 条是一致的。宁可冗长也不晦涩，说的是解释因果时要把话讲完，不是让次要的东西分走答案的篇幅和读者的注意力。
-
-| 错误写法 | 正确写法 |
-|---|---|
-| 这里其实有两种超时。连接超时限制的是 TCP 握手阶段，读取超时限制的是连接建立之后等待服务端返回数据的时间。这次请求的连接本身成功建立了，所以连接超时在这里已经不起作用。这段代码没有设置读取超时，如果服务端在读取阶段失去响应，后续的请求处理流程就会一直挂起，解决方法是加上读取超时。当然，连接超时本身并没有设错，它在握手失败时依然有效，只是这次的挂起和它无关，所以即使把连接超时调得再短，也不会阻止请求处理流程一直挂起。 | 这段代码没有设置读取超时，只有连接超时。如果服务端在读取阶段失去响应，后续的请求处理流程就会一直挂起。解决方法是加上读取超时。 |
-
-### 6. 动作用动词叙述，标题用名词短语
+### 5. 动作用动词叙述，标题用名词短语
 
 Claude 习惯把动作压成一个名词，并为此滥用名词性从句（「What Claude Code answers is markdown」、「Where each session is is written to state.json」）。把从句换成名词短语（「Claude Code's own answer is markdown」）只是同一习惯的另一种表现。
 
@@ -124,7 +114,7 @@ Claude 习惯把动作压成一个名词，并为此滥用名词性从句（「W
 | docs: say what it does in plain verbs | docs: describe the program in plain verbs |
 | 用户所输入的内容是通过粘贴缓冲区完成传递的。 | input.py 把用户输入的内容写进 tmux 的粘贴缓冲区，再粘贴到终端里。 |
 
-### 7. 情态照实写，不压成一般现在时
+### 6. 情态照实写，不压成一般现在时
 
 Claude 习惯删掉情态动词，把「通常」「可能」「可以」「应该」「需要」「必须」都写成一般现在时的陈述句。句子显得更笃定，读者却分不清这是总会发生的事实、偶尔发生的情况，还是需要自己去做的事。
 
@@ -139,7 +129,7 @@ Claude 习惯删掉情态动词，把「通常」「可能」「可以」「应�
 | 用户在设置页修改数据路径。 | 用户需要在设置页修改数据路径。 |
 | The parser never reads past the end of the buffer. | The parser cannot read past the end of the buffer. |
 
-### 8. 句子写完整，格式不装饰
+### 7. 句子写完整，格式不装饰
 
 * 用正常语序写完整的句子。每一句都承接上一句，读者需要自己推断两句的关系时，用「since」「so」「however」「for example」这类连接词把关系写出来。新话题先交代再展开。
 * 冒号后面只接列表、表格、图、公式或标签后的正文。引出解释时用「since」「which」「and」这类连词，或者另起一句，不用分号。
