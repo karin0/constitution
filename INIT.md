@@ -6,7 +6,7 @@ These steps run once, when a project tree is created. The standing constraints l
 
 Before any implementation, add the strictest available static toolchain to the tree's verification flow, where a failing check rejects the change. The toolchain has a formatter, strict linting, and type checking with a curated ignore list. Python follows `PYTHON.md` beside this file, Rust and TypeScript follow the sections below, and another ecosystem uses its own equivalent.
 
-In languages that allow both quote styles (Python, TypeScript, Shell), string literals and docstrings use single quotes, and the toolchain enforces that from the first commit. A string that would escape many single quotes of its own, or a shell string whose variables must expand, keeps double quotes.
+In languages that allow both quote styles (Python, TypeScript, Shell), the toolchain enforces the single-quote rule in `CONSTITUTIONS.md` from the first commit.
 
 ### Rust toolchain and release profile
 
