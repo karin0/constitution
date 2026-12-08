@@ -1,23 +1,23 @@
-# CONSTITUTIONS
+# CONSTITUTION
 
 The rules for changing this repository are in [AGENTS.md](AGENTS.md).
 
 ## Install
 
 ```bash
-git clone https://github.com/karin0/constitutions ~/.constitutions
+git clone https://github.com/karin0/constitution ~/.constitution
 mkdir -p ~/.claude/rules
-ln -s ~/.constitutions/CONSTITUTIONS.md ~/.constitutions/WRITING.md ~/.claude/rules/
+ln -s ~/.constitution/CONSTITUTION.md ~/.constitution/WRITING.md ~/.claude/rules/
 ```
 
 Pi:
 
 ```bash
-ln -s ~/.constitutions/CONSTITUTIONS.md ~/.pi/agent/AGENTS.md
+ln -s ~/.constitution/CONSTITUTION.md ~/.pi/agent/AGENTS.md
 ```
 
 DeepSeek Harness:
 
 ```bash
-ln -s ~/.constitutions/CONSTITUTIONS.md ~/.dsh/AGENTS.md
+ln -s ~/.constitution/CONSTITUTION.md ~/.dsh/AGENTS.md
 ```

@@ -1,12 +1,12 @@
 # Initializing a new tree
 
-These steps run once, when a project tree is created. The standing constraints live in `CONSTITUTIONS.md` beside this file.
+These steps run once, when a project tree is created. The standing constraints live in `CONSTITUTION.md` beside this file.
 
 ## Static toolchain before implementation
 
 Before any implementation, add the strictest available static toolchain to the tree's verification flow, where a failing check rejects the change. The toolchain has a formatter, strict linting, and type checking with a curated ignore list. Python follows `PYTHON.md` beside this file, Rust and TypeScript follow the sections below, and another ecosystem uses its own equivalent.
 
-In languages that allow both quote styles (Python, TypeScript, Shell), the toolchain enforces the single-quote rule in `CONSTITUTIONS.md` from the first commit.
+In languages that allow both quote styles (Python, TypeScript, Shell), the toolchain enforces the single-quote rule in `CONSTITUTION.md` from the first commit.
 
 ### Rust toolchain and release profile
 
