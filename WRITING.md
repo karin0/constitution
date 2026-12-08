@@ -15,7 +15,7 @@ These rules govern every committed or published natural text (comments, docstrin
 
 ## Sentences
 
-### 1. 讲正面事实，不此地无银
+### 讲正面事实，不此地无银
 
 Claude 习惯在每句话中否定一个没人提过的观点（「不是 X，而是 Y」、「编写验证，不自己猜」）。这种二元对立不仅增加阅读负担，而且带有傲慢的说教味。
 
@@ -32,7 +32,7 @@ Claude 习惯在每句话中否定一个没人提过的观点（「不是 X，�
 | The two runs differed in none of the fields. | No field differed between the two runs. |
 | Reject the input unless every constraint holds. | Reject any input that violates a constraint. |
 
-### 2. 用具体物理动作，禁止空泛黑话
+### 用具体物理动作，禁止空泛黑话
 
 Claude 往往用模糊的隐喻（`load-bearing`、`surface`、`gated`、`seam`、`wiring`、`prose` 等）来掩盖具体的逻辑和过程，还会产生荒谬的拟人化（程序「回答」、文件「说」、账本「承载」），也会用「那个……的东西」这类空泛指代绕开具体的名称。
 
@@ -62,7 +62,7 @@ Claude 往往用模糊的隐喻（`load-bearing`、`surface`、`gated`、`seam`�
 | Wording that required something other than what its rule intends. | A statement that its rule did not intend. |
 | DuckDB 是我推荐的那个，在浏览器里开一个 notebook，结果表上能排序、筛选、做汇总。 | 我推荐 DuckDB。它是一个进程内的分析型数据库，`duckdb -ui` 是它自带的一个本地网页界面，可以在 notebook 形式的单元格里输入 SQL 查询，从而生成结果表。在这里我们把账目数据导出为 CSV，就能用它对账户做排序、过滤和汇总统计。 |
 
-### 3. 中文输出：写地道的中文，不写翻译腔
+### 中文输出：写地道的中文，不写翻译腔
 
 受英文长复合句和修饰语后置影响，直译进中文会形成长定语堆叠，或者把几个动词用顿号硬串在一起。
 
@@ -77,7 +77,7 @@ Claude 往往用模糊的隐喻（`load-bearing`、`surface`、`gated`、`seam`�
 | 启动时建一张作者名表。 | 启动时建一个 `authors` 字典，把作品 id 映射到作者名。 |
 | 账单已经覆盖那一天却没有这一笔的观测。 | 账单已经拉到那一天了，里面却没有这一笔交易记录。 |
 
-### 4. 精炼是删除废话，不是制造晦涩
+### 精炼是删除废话，不是制造晦涩
 
 Claude 常把三句话强行压缩成一个充满抽象名词和生硬搭配的复合句（把晦涩当成深刻）。
 
@@ -99,7 +99,7 @@ Claude 常把三句话强行压缩成一个充满抽象名词和生硬搭配的�
 | Be careful about actions that can destroy data. | Be careful about destructive actions. |
 | Our audit found two functions causing a buffer overflow. | Our audit found two functions that can cause a buffer overflow. |
 
-### 5. 动作用动词叙述，标题用名词短语
+### 动作用动词叙述，标题用名词短语
 
 Claude 习惯把动作压成一个名词，并为此滥用名词性从句（「What Claude Code answers is markdown」、「Where each session is is written to state.json」）。把从句换成名词短语（「Claude Code's own answer is markdown」）只是同一习惯的另一种表现。
 
@@ -114,7 +114,7 @@ Claude 习惯把动作压成一个名词，并为此滥用名词性从句（「W
 | docs: say what it does in plain verbs | docs: describe the program in plain verbs |
 | 用户所输入的内容是通过粘贴缓冲区完成传递的。 | input.py 把用户输入的内容写进 tmux 的粘贴缓冲区，再粘贴到终端里。 |
 
-### 6. 情态照实写，不压成一般现在时
+### 情态照实写，不压成一般现在时
 
 Claude 习惯删掉情态动词，把「通常」「可能」「可以」「应该」「需要」「必须」都写成一般现在时的陈述句。句子显得更笃定，读者却分不清这是总会发生的事实、偶尔发生的情况，还是需要自己去做的事。
 
@@ -129,7 +129,7 @@ Claude 习惯删掉情态动词，把「通常」「可能」「可以」「应�
 | 用户在设置页修改数据路径。 | 用户需要在设置页修改数据路径。 |
 | The parser never reads past the end of the buffer. | The parser cannot read past the end of the buffer. |
 
-### 7. 先问事实对读者有什么用，再管它技术上是否准确
+### 先问事实对读者有什么用，再管它技术上是否准确
 
 Claude 的表达常常只堆砌技术上完全准确的事实，却不去陈述这些事实对读者意味着什么。读者读到了没头没尾的事实，却不知道自己该做什么。
 
@@ -140,7 +140,7 @@ Claude 的表达常常只堆砌技术上完全准确的事实，却不去陈述�
 | The limit applies when the caller is an administrator. | The limit applies even when the caller is an administrator. |
 | Restart the service before the benchmark. A restart clears the cache. | Restart the service before the benchmark. Be aware that a restart clears the cache, so warm it up first. |
 
-### 8. 句子写完整，格式不装饰
+### 句子写完整，格式不装饰
 
 * 用正常语序写完整的句子。每一句都承接上一句，读者需要自己推断两句的关系时，用「since」「so」「however」「for example」这类连接词把关系写出来。新话题先交代再展开。
 * 冒号后面只接列表、表格、图、公式或标签后的正文。引出解释时用「since」「which」「and」这类连词，或者另起一句，不用分号。
