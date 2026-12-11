@@ -2,7 +2,7 @@
 
 These rules govern every rule document in this repository, which may state obligations in the imperative or the simple present tense.
 
-A change made during work in another tree stays uncommitted in this repository for a later review. The agent that made the change reports it once and does not track it as pending work of the other tree. An agent working in this repository may create commits, which follow the commit types below.
+A change made during work in another tree stays uncommitted in this repository for a later review. Report it once and never track it as pending work or a decision of the other tree. An agent working in this repository may create commits, which follow the commit types below.
 
 `CONSTITUTION.md` holds the engineering rules and the conventions of collaboration, and `WRITING.md` holds the rules for natural text, divided into what a text contains and how its sentences are written. The sentence rules draw on https://github.com/anthropics/claude-code/issues/77136 and https://github.com/programasweights/claudish/blob/main/specs/claudish-to-english.md. Every section of `CONSTITUTION.md` above the Python rules, and all of `WRITING.md`, is agnostic to any specific project, programming language, framework, and deployment.
 
