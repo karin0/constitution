@@ -21,3 +21,12 @@ DeepSeek Harness:
 ```bash
 ln -s ~/.constitution/CONSTITUTION.md ~/.dsh/AGENTS.md
 ```
+
+Antigravity:
+
+```bash
+# agy truncates rule files over 24 KB.
+(set -C; cat > ~/.gemini/config/GEMINI.md) <<'EOF'
+Read and strictly enforce `~/.constitution/CONSTITUTION.md` and `~/.constitution/WRITING.md` in every task.
+EOF
+```
