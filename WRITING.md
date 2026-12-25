@@ -26,8 +26,6 @@ Claude 习惯在每句话中否定一个没人提过的观点（「不是 X，�
 | 错误写法 | 正确写法 |
 |---|---|
 | 这里的核心分野不是排期推进，而是工效摩擦的观测留白。 | 反馈文档中只记录使用中发现的痛点和想法，不承诺它们一定会被实现。 |
-| 这是一套契约，不是普通的功能实现。 | 这是一套调用方必须遵守的接口契约。 |
-| 我不会说问题在于数据库读写太慢。旧数据说明的是缓存更新丧失了时效性。 | 缓存没有及时更新，导致页面读到了旧数据。 |
 | 今天下雨，但这只是一次偶然的天气观测，不能给出该区域的气候特征，也无法代表未来或近期的气象动态。 | 今天下雨。 |
 | The two runs differed in none of the fields. | No field differed between the two runs. |
 | Reject the input unless every constraint holds. | Reject any input that violates a constraint. |
@@ -44,15 +42,7 @@ Claude 往往用模糊的隐喻（`load-bearing`、`surface`、`gated`、`seam`�
 
 | 错误写法 | 正确写法 |
 |---|---|
-| 这是一段 load-bearing 的发布路径。 | deploy.sh 部署脚本必须成功执行，因为后续步骤依赖它的输出。 |
-| 将错误状态 surfaced 到了顶层边界。 | work.py 抛出异常，由 main.py 在最外层捕获。 |
-| approval-gated 的合并策略。 | 需要管理员点击批准后才能合并。 |
 | `GET /api/records` 单独回答某一笔交易。 | `GET /api/records?id=<ID>` 返回指定 ID 的单笔交易记录。 |
-| 账本承载了今年的全部交易。 | 账本记录了今年的全部交易。 |
-| 对账单陈述了这笔交易的金额。 | 对账单上列出了这笔交易的金额。 |
-| 新规则集在我没写的文件里有 10 条存量。 | 我这次没有修改的文件里，有 10 处触发了这次新添加的 lint 规则。 |
-| 模块里的每个都是纯的。 | tool.py 中定义的所有函数都是纯函数。 |
-| 用的是替身 UUID，不是 main.py 点名的那些值。 | 测试中采用了虚构的 UUID 占位符，没有用 main.py 中的真实值。 |
 | 这行代码被判 F401 未使用，而它实际是承重的。 | 这行代码触发了 ruff 的 F401（未使用）警告，但它导入的模块实际上触发了副作用。 |
 | 规则变成散文在文档里冒出来。 | 这条规则只写在文档里，没有做成 lint 规则或 CI 检查。 |
 | The stale bytes reach the userspace. | The stale bytes are leaked into the userspace. |
@@ -60,7 +50,6 @@ Claude 往往用模糊的隐喻（`load-bearing`、`surface`、`gated`、`seam`�
 | 机械规则是那个让约束可靠的东西。 | 这条 lint 规则在每次检查时拦下违反约束的代码。 |
 | Nothing in the language enforces the check. | The C compiler cannot enforce the check. |
 | Wording that required something other than what its rule intends. | A statement that its rule did not intend. |
-| DuckDB 是我推荐的那个，在浏览器里开一个 notebook，结果表上能排序、筛选、做汇总。 | 我推荐 DuckDB。它是一个进程内的分析型数据库，`duckdb -ui` 是它自带的一个本地网页界面，可以在 notebook 形式的单元格里输入 SQL 查询，从而生成结果表。在这里我们把账目数据导出为 CSV，就能用它对账户做排序、过滤和汇总统计。 |
 
 ### 中文输出：写地道的中文，不写翻译腔
 
@@ -74,7 +63,6 @@ Claude 往往用模糊的隐喻（`load-bearing`、`surface`、`gated`、`seam`�
 | 错误写法 | 正确写法 |
 |---|---|
 | 打分头在嵌入库上算出分数。 | ranking head 根据其对应的 embedding 缓存算出分数。 |
-| 启动时建一张作者名表。 | 启动时建一个 `authors` 字典，把作品 id 映射到作者名。 |
 | 账单已经覆盖那一天却没有这一笔的观测。 | 账单已经拉到那一天了，里面却没有这一笔交易记录。 |
 
 ### 精炼是删除废话，不是制造晦涩
@@ -89,9 +77,7 @@ Claude 常把三句话强行压缩成一个充满抽象名词和生硬搭配的�
 
 | 错误写法 | 正确写法 |
 |---|---|
-| If any error occurs, the script exits. | The script exits on error. |
 | 解析器从它收到的缓冲区里读取头部。 | 解析器从缓冲区里读取头部。 |
-| 请求经过 nginx 反向代理服务器转发到后端。 | 请求经过 nginx 转发到后端。 |
 | 为什么 intake 多重维护的负债能出清：控制面收敛在上面那种路径。 | 在提交 95379ec 中，notify 组件统一在上面提到的 Responder 类中管理状态，从而删除了 Dispatcher 类在 intake 字段中持有的第二份冗余拷贝。 |
 | This manifest ignores the files a build may leave behind. | This manifest ignores the build artifacts. |
 | Allocate a buffer that holds the record. | Allocate a buffer to hold the record. |
@@ -124,7 +110,6 @@ Claude 习惯删掉情态动词，把「通常」「可能」「可以」「应�
 | 错误写法 | 正确写法 |
 |---|---|
 | The import takes several minutes. | The import can take several minutes on a large ledger. |
-| This step fails on the first run. | This step may fail on the first run, before the cache exists. |
 | Operators restart the service after editing the config. | Operators must restart the service after editing the config. |
 | 用户在设置页修改数据路径。 | 用户需要在设置页修改数据路径。 |
 | The parser never reads past the end of the buffer. | The parser cannot read past the end of the buffer. |
