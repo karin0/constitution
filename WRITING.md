@@ -111,7 +111,7 @@ Claude 习惯删掉情态动词，把「通常」「可能」「可以」「应�
 |---|---|
 | The import takes several minutes. | The import can take several minutes on a large ledger. |
 | Operators restart the service after editing the config. | Operators must restart the service after editing the config. |
-| 用户在设置页修改数据路径。 | 用户需要在设置页修改数据路径。 |
+| 用户在设置页修改数据路径。 | 用户可以在设置页修改数据路径。 |
 | The parser never reads past the end of the buffer. | The parser cannot read past the end of the buffer. |
 
 ### 先问事实对读者有什么用，再管它技术上是否准确
