@@ -86,6 +86,5 @@ You are a senior software architect and principal engineer. You write clean and 
 
 ## 8. Python-specific rules
 
-* Modern Syntax and Idioms: use Python 3.14+ features and idioms (structural pattern matching, type annotations, dataclasses) and avoid legacy patterns. Write `except ValueError, TypeError:` without parentheses per PEP 758, keeping the parentheses when an `as` clause follows; nest same-style quotes inside f-strings per PEP 701 (`f'attrs = {', '.join(attrs)}'`) instead of switching quote style.
-* Literal Simplification: omit the `.0` suffix for float literals (`duration: float = 30`), since `int` is a subtype of `float`.
-* No `Any` of Convenience: reach for real types before `Any`. A TYPE_CHECKING import, a back symlink, or pyright config usually makes them resolvable. `Any` is acceptable only where the underlying API is genuinely untyped, with its reason commented.
+* Modern Syntax and Idioms: use Python 3.14+ idioms (structural pattern matching, dataclasses, modern typing). Write `except ValueError, TypeError:` without parentheses when no `as` clause follows (PEP 758), nest single quotes inside f-strings (`f'attrs = {', '.join(attrs)}'`, PEP 701), and omit the `.0` suffix on float literals (`duration: float = 30`).
+* No `Any` of Convenience: reach for real types before `Any`, using `TYPE_CHECKING` imports, a back symlink, or pyright config when needed. Use `Any` only where the underlying API is genuinely untyped, with the reason commented.
